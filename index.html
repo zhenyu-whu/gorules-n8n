@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decision Flow Designer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="breadcrumb">
+          <span class="workspace">Personal</span>
+          <span class="divider">/</span>
+          <span class="flow-name">My decision flow</span>
+          <span class="divider">/</span>
+          <span class="flow-state">Draft</span>
+        </div>
+        <div class="top-controls">
+          <div class="mode-toggle">
+            <button class="mode-button active">设计</button>
+            <button class="mode-button">执行</button>
+            <button class="mode-button">监控</button>
+          </div>
+          <div class="flow-status">
+            <span class="status-indicator"></span>
+            <span class="status-text">未激活</span>
+          </div>
+          <div class="flow-actions">
+            <button class="ghost">撤销</button>
+            <button class="ghost">重做</button>
+            <div class="divider-vertical"></div>
+            <button class="ghost">保存</button>
+            <button class="primary">发布</button>
+          </div>
+        </div>
+      </header>
+      <main class="workspace">
+        <aside class="sidebar">
+          <button class="sidebar-button" aria-label="Zoom in">+</button>
+          <button class="sidebar-button" aria-label="Zoom out">−</button>
+          <div class="sidebar-divider"></div>
+          <button class="sidebar-button" aria-label="Center view">◎</button>
+          <button class="sidebar-button" aria-label="Minimap">□</button>
+          <div class="sidebar-divider"></div>
+          <button class="sidebar-button active" aria-label="Inspector">⚙</button>
+        </aside>
+        <section class="canvas" aria-label="Decision flow canvas">
+          <div class="canvas-grid"></div>
+          <div class="empty-state">
+            <div class="empty-actions">
+              <button id="add-first-step" class="empty-action">
+                <span class="icon">＋</span>
+                <span class="label">添加第一个节点</span>
+              </button>
+              <div class="or">或</div>
+              <button class="empty-action secondary">
+                <span class="icon">✨</span>
+                <span class="label">AI 生成流程</span>
+              </button>
+            </div>
+            <p class="empty-tip">从一个触发节点开始，逐步搭建你的决策逻辑。</p>
+          </div>
+        </section>
+        <aside id="component-panel" class="component-panel" aria-label="组件选择面板" hidden>
+          <div class="panel-header">
+            <h2>选择触发器</h2>
+            <button class="panel-close" aria-label="Close panel">×</button>
+          </div>
+          <div class="panel-description">选择一个触发节点来开始你的决策流程。</div>
+          <div class="panel-search">
+            <input type="search" placeholder="搜索组件..." aria-label="Search components" />
+          </div>
+          <div class="component-group">
+            <div class="group-title">常用触发器</div>
+            <ul class="component-list">
+              <li class="component-item">
+                <span class="component-icon request"></span>
+                <div class="component-meta">
+                  <div class="component-name">请求</div>
+                  <div class="component-desc">通过 REST API 请求触发流程</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon webhook"></span>
+                <div class="component-meta">
+                  <div class="component-name">响应</div>
+                  <div class="component-desc">向调用方返回决策结果</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon strategy"></span>
+                <div class="component-meta">
+                  <div class="component-name">决策表</div>
+                  <div class="component-desc">基于条件匹配的策略选择</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon expression"></span>
+                <div class="component-meta">
+                  <div class="component-name">表达式</div>
+                  <div class="component-desc">使用公式计算字段值</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon function"></span>
+                <div class="component-meta">
+                  <div class="component-name">函数</div>
+                  <div class="component-desc">在节点中编写 JS 处理逻辑</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon branch"></span>
+                <div class="component-meta">
+                  <div class="component-name">条件分支</div>
+                  <div class="component-desc">按规则拆分不同路径</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon tag"></span>
+                <div class="component-meta">
+                  <div class="component-name">名单</div>
+                  <div class="component-desc">命中名单库时执行特定策略</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon ip"></span>
+                <div class="component-meta">
+                  <div class="component-name">IP 图像</div>
+                  <div class="component-desc">识别访问 IP 的画像标签</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon phone"></span>
+                <div class="component-meta">
+                  <div class="component-name">手机号画像</div>
+                  <div class="component-desc">查询手机号风险与信用信息</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon calculate"></span>
+                <div class="component-meta">
+                  <div class="component-name">计数器</div>
+                  <div class="component-desc">对历史事件进行次数统计</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon aggregate"></span>
+                <div class="component-meta">
+                  <div class="component-name">共享计数器</div>
+                  <div class="component-desc">跨流程共享统计结果</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon http"></span>
+                <div class="component-meta">
+                  <div class="component-name">HTTP 请求</div>
+                  <div class="component-desc">向外部服务发起请求</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon notify"></span>
+                <div class="component-meta">
+                  <div class="component-name">通知</div>
+                  <div class="component-desc">发送短信或站内信提醒</div>
+                </div>
+              </li>
+              <li class="component-item">
+                <span class="component-icon default"></span>
+                <div class="component-meta">
+                  <div class="component-name">默认算子</div>
+                  <div class="component-desc">通用计算组件</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
